@@ -18,8 +18,9 @@ Ouvrir http://localhost:3000
 
 - `app/` — pages (App Router)
 - `components/ui/` — composants d'interface
+- `components/layout/` — en-tête, barre d'onglets, conteneur de page
 - `components/mascottes/` — Yann et Mélanie
-- `lib/` — clients et utilitaires (Supabase, etc.)
+- `lib/` — clients et utilitaires (`routes.js` = plan du site)
 - `public/images/` — visuels
 - `docs/` — documentation projet
 
@@ -51,3 +52,21 @@ Extraits de la planche DA et du magazine (résolution moyenne : à remplacer par
 - `mascottes/` — `yann.png`, `melanie.png`, `duo-assis.png`, `duo-couverture.png`
 - `decor/` — `feuille.png`, `motif.png`
 - `icons/app-icon.png` — aussi utilisé comme favicon (`app/icon.png`, `app/apple-icon.png`)
+
+## Structure du site (phase 1.5)
+
+Détail complet : [`docs/structure-du-site.md`](docs/structure-du-site.md)
+
+| URL | Page | Phase |
+|---|---|---|
+| `/` | Accueil | 3 |
+| `/connexion` · `/inscription` · `/mot-de-passe-oublie` | Authentification | 2 |
+| `/catalogue` | Numéros | 3 |
+| `/paiement/[numero]` | Paiement | 4 |
+| `/lecteur/[numero]` | Lecteur (plein écran) | 5 |
+| `/compte` | Mon compte | 6 |
+
+```js
+import { ROUTES } from "@/lib/routes";          // <Link href={ROUTES.paiement(3)}>
+import { PageShell } from "@/components/layout";
+```

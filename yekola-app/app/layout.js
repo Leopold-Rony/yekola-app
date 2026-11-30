@@ -10,15 +10,25 @@ const grandHotel = Grand_Hotel({
 const nunito = Nunito({ subsets: ["latin"], variable: "--font-nunito" });
 
 export const metadata = {
-  title: "Yekola",
+  // Chaque page peut définir son titre : "Numéros" -> "Numéros · Yekola"
+  title: { default: "Yekola", template: "%s · Yekola" },
   description: "Le magazine qui fait découvrir le Congo comme une aventure.",
+};
+
+// Réglages d'affichage mobile (prépare la PWA de la phase 7) :
+// viewportFit "cover" permet d'utiliser les zones "safe-area" de l'iPhone.
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#FAF2E3",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="fr">
       <body
-        className={`${baloo.variable} ${grandHotel.variable} ${nunito.variable}`}
+        className={`${baloo.variable} ${grandHotel.variable} ${nunito.variable} min-h-dvh antialiased`}
       >
         {children}
       </body>
