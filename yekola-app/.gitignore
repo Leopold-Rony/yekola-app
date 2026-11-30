@@ -1,0 +1,16 @@
+# dépendances
+node_modules/
+
+# next.js
+.next/
+out/
+
+# environnement (ne jamais commiter les clés)
+.env
+.env.local
+.env.*.local
+
+# divers
+.DS_Store
+*.log
+.vercel
