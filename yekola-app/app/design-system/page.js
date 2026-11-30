@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import {
   Button,
   Card,
@@ -50,11 +51,53 @@ export default function DesignSystemPage() {
   return (
     <main className="mx-auto max-w-5xl space-y-16 px-6 py-12">
       <header className="flex flex-wrap items-end gap-6">
-        <Logo size="lg" />
+        <Logo size="lg" priority />
         <p className="pb-3 font-display text-xl text-yekola-ink">
           Design system — Phase 1
         </p>
       </header>
+
+      <Section title="Logo">
+        <div className="flex flex-wrap items-end gap-10">
+          {[
+            ["full", "variant=\"full\""],
+            ["compact", "variant=\"compact\""],
+            ["symbole", "variant=\"symbole\""],
+            ["texte", "variant=\"texte\""],
+          ].map(([variant, code]) => (
+            <div key={variant} className="space-y-2 text-center">
+              <Logo variant={variant} size="md" />
+              <code className="block text-sm text-neutral-600">{code}</code>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Illustrations">
+        <div className="flex flex-wrap items-end gap-8">
+          {[
+            ["/images/mascottes/yann.png", 345, 769, "Yann"],
+            ["/images/mascottes/melanie.png", 232, 751, "Mélanie"],
+            ["/images/mascottes/duo-assis.png", 434, 391, "Duo (login)"],
+            ["/images/mascottes/duo-couverture.png", 668, 1200, "Duo (couverture)"],
+            ["/images/decor/feuille.png", 599, 900, "Feuille"],
+            ["/images/decor/motif.png", 425, 600, "Motif"],
+          ].map(([src, w, h, label]) => (
+            <figure key={src} className="space-y-2 text-center">
+              <Image
+                src={src}
+                width={w}
+                height={h}
+                alt={label}
+                className="h-40 w-auto"
+              />
+              <figcaption className="text-sm text-neutral-600">
+                {label}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </Section>
 
       <Section title="Couleurs">
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -156,8 +199,8 @@ export default function DesignSystemPage() {
           >
             Clique sur la carte et tu déclenches une activité.
           </SpeechBubble>
-          <SpeechBubble tone="blue">
-            Une bulle sans titre, pour un indice rapide.
+          <SpeechBubble mascotte="yann" image={false} tone="blue">
+            Une bulle sans personnage ni titre, pour un indice rapide.
           </SpeechBubble>
         </div>
       </Section>

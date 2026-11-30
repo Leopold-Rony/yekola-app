@@ -38,7 +38,16 @@ import { Button, Input, TextLink, Card, IssueCard, Logo, SpeechBubble } from "@/
 | `TextLink` | Lien rouge souligné |
 | `Card` / `CardTitle` | Bloc de contenu — tons `white`, `cream`, `green`, `blue`, `yellow` |
 | `IssueCard` | Vignette de numéro — `status` : `available` / `locked` / `upcoming`, `selected` = cadre rouge |
-| `Logo` | Mot-symbole « yekola » (passer `src` quand le fichier officiel est dans `public/images/`) |
-| `SpeechBubble` | Bulle des mascottes — `mascotte`, `image`, `side`, `tone`, `title` |
+| `Logo` | `variant` : `full` (logo principal), `compact`, `symbole`, `texte` |
+| `SpeechBubble` | Bulle des mascottes — `mascotte` (`yann`/`melanie`, illustration auto), `image={false}` pour la masquer, `side`, `tone`, `title` |
 
 Couleurs Tailwind : `yekola-blue`, `-green`, `-yellow`, `-orange`, `-red`, `-cream`, `-peach`, `-ink`, `-bg`.
+
+### Visuels (`public/images/`)
+
+Extraits de la planche DA et du magazine (résolution moyenne : à remplacer par les originaux de l'équipe quand ils seront disponibles, en gardant les mêmes noms de fichiers).
+
+- `logo/` — `yekola-logo.png`, `yekola-logo-compact.png`, `yekola-symbole.png`
+- `mascottes/` — `yann.png`, `melanie.png`, `duo-assis.png`, `duo-couverture.png`
+- `decor/` — `feuille.png`, `motif.png`
+- `icons/app-icon.png` — aussi utilisé comme favicon (`app/icon.png`, `app/apple-icon.png`)
